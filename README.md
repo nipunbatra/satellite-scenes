@@ -2,7 +2,9 @@
 
 Farmland and a container port, written as Python and rendered in Blender, scored against real aerial images and against samples from [FlowSat](https://github.com/dsp81/flowsat-satellite-image).
 
-`index.html` is the site. It needs no build step.
+Site: https://nipunbatra.github.io/satellite-scenes/
+
+`index.html` is the site. It needs no build step. `./deploy.sh` sends it to the `gh-pages` branch.
 
 ## Run
 
