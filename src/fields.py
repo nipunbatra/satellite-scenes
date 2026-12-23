@@ -83,6 +83,11 @@ for d,w_,g in((droad,3.3,(.215,.210,.200)),)+(((droad2,3.0,(.205,.200,.190) if R
     if V>=.4: blend((w_+1.7-d+.35*mid)*1.5,sh((.24,.215,.165),.10*mid+.08*fine),.04)
     blend((w_-d)*3,sh(g,.06*mid+.05*fine-.10*np.exp(-((d-1.6)/.45)**2)-(.12*np.clip(noise(8,[9,3])-1.2,0,1) if V>=.4 else 0)),.05)
     if V>=.5 and g[0]<.3: blend((.11-d)*8,sh((.40,.36,.16),0*X),.05)
+if V>=.6:                                                     # animal paths and trampled ground, ponds, bright verges at field gates
+    for x,y,L_,W_,sd in sites:
+        blend((1.0-np.hypot((X-x-sd*L_*.3)/(L_*.33),(Y-y+W_*.2)/(W_*.36))+.35*mid+.12*big)*2.2,sh((.225,.195,.150),.18*mid+.10*fine),.04)
+    if R.random()<.6:
+        q=rects[R.integers(len(rects))];pd=blob((q[0]+q[1])/2+20,(q[2]+q[3])/2,R.uniform(9,20),R.uniform(7,15),R.uniform(0,6))&(droad_>12)&~woods;blend(2.2-dt(~pd)*.7,sh((.07,.09,.04),.2*mid),.1);blend(dt(pd)/1.2,sh((.022,.034,.030),.10*big),.0)
 # ---- farmsteads ----
 def hip(x,y,l,w,h,rise,a,c,wall=(.42,.40,.37)):
     if V<.5 or R.random()<.4: so.gable(x,y,0,l,w,h,rise,a,c,wall)
@@ -105,7 +110,11 @@ for x,y,L_,W_,sd in sites:
             c=[(.46,.46,.45),(.40,.41,.42),(.24,.055,.045),(.10,.20,.17),(.33,.31,.27)][R.integers(5)];hip(x+sd*R.uniform(.08,.42)*L_,y+R.uniform(-.40,.18)*W_,R.uniform(14,32),R.uniform(9,15),4.6,2.4,q+R.choice([0,math.pi/2]),c,(.40,.38,.35))
         if R.random()<.7:
             for i in range(R.integers(1,4)): silo(x+sd*L_*.40,y-W_*.30+9*i,R.uniform(2.4,4.2),R.uniform(7,17))
-        for _ in range(int(R.integers(6,22)*(1 if V>=.4 else .3))): so.box(x+sd*R.uniform(.05,.45)*L_,y+R.uniform(-.45,.10)*W_,0,R.uniform(1,7),R.uniform(1,2.8),R.uniform(.6,2.6),R.uniform(0,3),np.array([(.38,.38,.37),(.25,.10,.06),(.10,.16,.10),(.16,.16,.16),(.36,.27,.08)][R.integers(5)])*R.uniform(.7,1.2))
+        for _ in range(int(R.integers(6,22)*(1 if V<.6 else 2)*(1 if V>=.4 else .3))): so.box(x+sd*R.uniform(.05,.45)*L_,y+R.uniform(-.45,.10)*W_,0,R.uniform(1,7),R.uniform(1,2.8),R.uniform(.6,2.6),R.uniform(0,3),np.array([(.38,.38,.37),(.25,.10,.06),(.10,.16,.10),(.16,.16,.16),(.36,.27,.08)][R.integers(5)])*R.uniform(.7,1.2))
+        if V>=.6:
+            a_=R.uniform(0,3);bx,by=x+sd*L_*R.uniform(.2,.4),y-W_*R.uniform(.30,.46)
+            for i in range(R.integers(5,18)): so.box(bx+1.9*i*math.cos(a_)*.7,by+1.9*i*math.sin(a_)*.7,0,1.6,1.4,1.4,a_,np.array((.44,.44,.42) if i%5 else (.33,.27,.17)))
+            for _ in range(R.integers(1,4)): car(x+sd*L_*R.uniform(.1,.4),y-W_*R.uniform(-.05,.35),R.uniform(0,3))
     for _ in range(R.integers(1,4)): car(x-sd*L_*R.uniform(.02,.34),y-W_*.18+R.uniform(-3,3),R.uniform(0,3))
     for _ in range(R.integers(5,14)): trees.append((x+R.uniform(-.5,.5)*L_,y+R.uniform(-.5,.5)*W_,R.uniform(.45,1.25),0))
 for _ in range(R.integers(1,5)): s_=R.choice([-1.6,1.6]);car(rx+1.2*math.sin(0)+s_,R.uniform(-280,280),math.pi/2)
@@ -118,18 +127,21 @@ for a,b,c,d in rects:                                         # tree lines on so
         for q in s_:
             x,y=(a,c+q) if vert else (a+q,c);x+=R.normal(0,.9);y+=R.normal(0,.9);j,i=int(px(y)),int(px(x))
             if 0<=i<n and 0<=j<n and droad_[j,i]>7 and g[j,i]>-.5: trees.append((x,y,R.uniform(.45,1.05),0))
-er=dt(woods)>1.2;ij=np.argwhere(er[::6,::6])*6;R.shuffle(ij);cell={};gap=5.4
+sp=noise(700,[70,32]);sz=noise(701,[38,16]);er=dt(woods)>1.2;ij=np.argwhere(er[::6,::6])*6;R.shuffle(ij);cell={};gap=5.4
 for j,i in ij:
     x,y=i*res-S/2,j*res-S/2
     if abs(y)>SY/2+10: continue
     key=(int(x//gap),int(y//gap))
-    if any((x-p)**2+(y-q)**2<gap**2*.72 for dx in(-1,0,1) for dy in(-1,0,1) for p,q in cell.get((key[0]+dx,key[1]+dy),[])): continue
-    cell.setdefault(key,[]).append((x,y));trees.append((x,y,float(np.clip(R.lognormal(-.02,.24),.5,1.6)),1))
+    g_=gap if V<.6 else float(np.clip(5.6+1.7*sz[j,i],3.9,gap*1.75))
+    if V>=.6: key=(int(x//10),int(y//10))
+    if any((x-p)**2+(y-q)**2<g_**2*.72 for dx in(-1,0,1) for dy in(-1,0,1) for p,q in cell.get((key[0]+dx,key[1]+dy),[])): continue
+    cell.setdefault(key,[]).append((x,y));trees.append((x,y,float(np.clip(R.lognormal(-.02,.24),.5,1.6)) if V<.6 else float(np.clip(g_/5.6*R.lognormal(0,.20),.45,1.9)),1 if V<.6 else 2+int(np.clip(1.5+1.3*sp[j,i],0,2.99))))
 tr=np.random.default_rng(5);LC=(.036,.066,.021) if V<.4 else (.038,.062,.024)
-np_=5 if V<.4 else 9;dec=[mesh_obj(f'd{j}',*(tree_leafy(tr) if V<.4 else tree_leafy(tr,R=4.5,H=float(tr.uniform(7.5,11.5)),n=5600,leaf=float(tr.uniform(.36,.52)))),mat_leaf(f'l{j}',tuple(np.array(LC)*tr.uniform(.85,1.2)*np.array([tr.uniform(.85,1.25),1,tr.uniform(.8,1.2)])),.30,.32),link=False) for j in range(np_)]
+np_=5 if V<.4 else 9;dec=[mesh_obj(f'd{j}',*(tree_leafy(tr) if V<.4 else tree_leafy(tr,R=4.5,H=float(tr.uniform(7.5,11.5)),n=5600,leaf=float(tr.uniform(.36,.52)))),mat_leaf(f'l{j}',tuple(np.array(LC)*(tr.uniform(.85,1.2) if V<.6 else [.78,1.0,1.32][j//3]*tr.uniform(.93,1.07))*np.array([tr.uniform(.85,1.25),1,tr.uniform(.8,1.2)])),.30,.32),link=False) for j in range(np_)]
 con=[mesh_obj(f'c{j}',*tree_leafy(tr,3.6,12,5200,.34,True),mat_leaf(f'mc{j}',(.024,.046,.024),.2,.15),link=False) for j in range(2)]
 for x,y,s_,w in trees:
-    if R.random()<.05: place(con[R.integers(2)],x,y,0,s_,R.uniform(0,6.3))
+    if V>=.6 and w>=2: grp=[0,1,2] if w==2 else [3,4,5] if w==3 else [6,7,8];place(dec[grp[R.integers(3)]],x,y,0,s_,R.uniform(0,6.3),s_*R.uniform(.85,1.3))
+    elif R.random()<.05: place(con[R.integers(2)],x,y,0,s_,R.uniform(0,6.3))
     else: place(dec[R.integers(np_)],x,y,0,s_,R.uniform(0,6.3),s_*R.uniform(.85,1.3))
     if abs(x)<PW*GSD/2 and abs(y)<PH*GSD/2: lab('tree',x,y,8.6*s_,8.6*s_,0.,6*s_)
 if V>=.5:                                                     # shrubs under and around the woods

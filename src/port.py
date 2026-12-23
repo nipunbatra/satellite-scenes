@@ -1,12 +1,15 @@
 import sys,math,json,os,numpy as np,cv2,bpy;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)));from sat import *
 V=float(sys.argv[1]);gsds=[] if sys.argv[2]=='-' else [float(g) for g in sys.argv[2].split(',')];spp=int(sys.argv[3]);WIDE=len(sys.argv)>4;LAT,LON,DOY=22.8,69.7,20
-reset();r=np.random.default_rng(3);S=2300.;res=.5;n=int(S/res);TH=math.radians(-11);ct,st=math.cos(TH),math.sin(TH)
+PS=int(os.environ.get('PSEED','1'));reset();r=np.random.default_rng(3 if V<.6 else 100+PS);G6=np.random.default_rng(900+PS)   # G6: what differs between ports from 0.6
+if V>=.6: STYLE=['dense','straddle','mixed'][(PS+1)%3];HOUR=G6.uniform(9.6,15.2);GLINT=G6.uniform(.25,1.);WHITE=G6.uniform(.6,2.4)
+S=2300.;res=.5;n=int(S/res);TH=math.radians(-11 if V<.6 else G6.uniform(-55,55));ct,st=math.cos(TH),math.sin(TH)
 W=lambda u,v:(u*ct-v*st,u*st+v*ct)                        # terminal frame: u inland, v along the quay
 labels=[];so=Soup()
 def box(u,v,z,l,w,h,a=0.,c=(.3,.3,.3),side=None): so.box(*W(u,v),z,l,w,h,a+TH,c,side)
 def lab(k,u,v,l,w,a=0.,z=3.2): x,y=W(u,v);labels.append([k,x,y,l,w,a+TH,z])
 ax=(np.arange(n)+.5)*res-S/2;X,Y=np.meshgrid(ax.astype(np.float32),ax.astype(np.float32));U=X*ct+Y*st;Vv=-X*st+Y*ct
-big=fractal(n,1,[1400,500,180,70]);mid=fractal(n,2,[60,24,10]);fine=fractal(n,3,[4,1.6],.9)
+_o=0 if V<.6 else 1000*PS
+big=fractal(n,1+_o,[1400,500,180,70]);mid=fractal(n,2+_o,[60,24,10]);fine=fractal(n,3,[4,1.6],.9)
 C=lambda *a:np.array(a,np.float32);sh=lambda c,f:c[None,None]*np.clip(1+f,.3,2)[...,None]
 Z0=3.2
 coast=8+0*U;east=(U>8)&(Vv>-560)
@@ -64,6 +67,7 @@ if V>=.4:
         fn=lambda sd,s1,s2:(lambda g:g/g.std())(cv2.GaussianBlur(np.random.default_rng(sd).standard_normal(wake.shape).astype(np.float32),(0,0),s1)-cv2.GaussianBlur(np.random.default_rng(sd).standard_normal(wake.shape).astype(np.float32),(0,0),s2))
         g1=fn(41,.7,1.9);swirl=swirl*.55+.55*fractal(n//2,43,[28,12,5]);B=B*.35
     rip=np.clip(.6*ph(1.0,5.6,7)+.4*ph(1.35,8.1,11)+.35*sp,0,2)**1.7;near_quay=np.exp(-np.clip(8-cv2.resize(U,(n//2,n//2)),0,None)/55);rip=rip if V<.5 else np.clip(.55*ph(1.05,4.1,1.6)+.28*ph(1.42,6.3,2.4)+.75*g1,0,3)**1.5*.8;pt=pt if V<.5 else .65*pt+.5*fractal(n//2,44,[36,15,7]);pm=np.clip((pt+.55*near_quay-.75)*1.3,0,1.3)
+    if V>=.6: pm=np.clip((pt+.45*near_quay+.25)/2.6,0,1);pm=pm*pm*(3-2*pm)*1.15*GLINT
     wc=C(.013,.046,.042)[None,None]*(1+.16*B+.13*swirl)[...,None]+C(.040,.046,.030)[None,None]*(sed*np.clip(.6+.3*swirl,0,1.4))[...,None]+(np.array([.17,.20,.20],np.float32)*(pm*(.12+.75*rip)+(.020 if V<.5 else .075)*np.clip(rip-.5,0,1.5)+(.05 if V<.5 else .02)*np.clip(sp-(2.1 if V<.5 else 2.9),0,1))[...,None])
 wc=wc*(1-wake[...,None].clip(0,1))+.55*wake[...,None].clip(0,1)
 mw,t,o=nt('water');d=t.nodes.new('ShaderNodeBsdfDiffuse');g=t.nodes.new('ShaderNodeBsdfGlossy');g.inputs['Roughness'].default_value=.12;fr=t.nodes.new('ShaderNodeFresnel');fr.inputs[0].default_value=1.33;x_=t.nodes.new('ShaderNodeMixShader')
@@ -81,6 +85,7 @@ def cont(u,v,z,a=math.pi/2,f=1.,c=None):
     c=PAL[r.choice(11,p=PW)]*r.uniform(.75,1.2) if c is None else c;L=12.19*f;box(u,v,z,L-(.12 if V<.5 else .05),2.44,2.55,a,(c*1.02+.012) if V<.5 else c*.80+.045,c*.8)
 if V>=.3:
     PAL=np.array([(.21,.075,.07),(.27,.07,.05),(.045,.085,.17),(.38,.28,.13),(.50,.50,.48),(.36,.17,.06),(.07,.17,.28),(.07,.16,.11),(.22,.23,.24),(.15,.09,.07),(.42,.36,.26)]);PW=np.array([.20,.09,.21,.13,.12,.05,.05,.04,.04,.03,.04])
+    if V>=.6: PW=PW*G6.uniform(.5,1.6,11);PW[4]*=WHITE;PW/=PW.sum();PAL=PAL*.92+PAL.mean(1,keepdims=True)*.08
 near=lambda u,v,q:max(abs(k_) for k_ in W(u,v))<q
 def ribs(u,v,z,a,L=12.):                                    # corrugation is only visible in the finest view
     for q in(-L/2+.1,L/2-.1): box(u+q*math.cos(a),v+q*math.sin(a),z,.16,2.4,.05,a,(.12,.12,.12))
@@ -106,7 +111,22 @@ def yard():
         put_lines=near(u+140,va+50,700)
         while u<372:
             q=r.random();kind=('pair' if q<.42 else 'single' if q<.72 else 'wheeled' if q<.88 else 'open') if V<.5 else ('pair' if q<.50 else 'single' if q<.82 else 'wheeled' if q<.95 else 'open')
-            deep=2 if kind=='pair' else 1;depth=12.3*deep
+            if V>=.6 and (STYLE=='straddle' or (STYLE=='mixed' and (va//118)%2)): kind='straddle' if q<.86 else 'wheeled' if q<.95 else 'open'
+            nlen=int(r.integers(3,7)) if kind=='straddle' else 1
+            deep=2 if kind=='pair' else 1;depth=12.3*deep if kind!='straddle' else 12.5*nlen
+            if kind=='straddle':
+                while u+depth>374 and nlen>1: nlen-=1;depth=12.5*nlen
+                fill=r.uniform(.45,.92)
+                for v in np.arange(va+1,vb,r.uniform(3.7,4.3)):
+                    if r.random()<.07: continue
+                    tc=PAL[r.choice(11,p=PW)];on=r.random()<fill
+                    for d in range(nlen):
+                        if r.random()<.22: on=r.random()<fill;tc=PAL[r.choice(11,p=PW)]
+                        if not on: continue
+                        h=int(r.choice([1,2,3],p=[.42,.40,.18]));uu=u+6.1+12.5*d+r.normal(0,.08);c=(tc if r.random()<.35 else PAL[r.choice(11,p=PW)])*r.uniform(.82,1.15)
+                        if h>1: box(uu,v,Z0,12.1,2.4,2.6*(h-1),0,(.15,.12,.11))
+                        cont(uu,v+r.normal(0,.06),Z0+2.6*(h-1),0.,c=c);lab('container',uu,v,12.19,2.44,0.,Z0+2.6*h)
+                    lines(u+depth/2,v+2,depth,.10)
             if u+depth>374: break
             if kind in('pair','single'):
                 for d in range(deep):
@@ -281,7 +301,7 @@ for v in vb:
     for u in np.arange(612,1050,11):
         if f.random()<.42: place(T[f.integers(4)],*W(u,v+4.6),Z0,f.uniform(.35,.8),f.uniform(0,6.3))
 if V>=.4: DOY=172
-el,az=sun_position(LAT if V<.3 else 37.8,DOY,10.6 if V<.3 else 10.2 if V<.5 else 14.6);E=light(el,az);out=os.environ.get('OUT','out');cen=W(6,2);tilt=(6.5,115.) if V>=.4 else (0.,0.)
+el,az=sun_position(LAT if V<.3 else 37.8,DOY,10.6 if V<.3 else 10.2 if V<.5 else 14.6 if V<.6 else HOUR);E=light(el,az);out=os.environ.get('OUT','out');cen=W(6,2);tilt=(G6.uniform(2,9),G6.uniform(0,360)) if V>=.6 else (6.5,115.) if V>=.4 else (0.,0.)
 import time
 def shoot(tag,g,w,h,ss,centre):
     t=time.time();L=render2(f'/tmp/p_{tag}.exr',g,w,h,ss,spp,centre,*tilt)/E;os.remove(f'/tmp/p_{tag}.exr');sec=time.time()-t;np.save(f'{out}/{tag}.npy',L.astype(np.float16))
@@ -290,5 +310,5 @@ def shoot(tag,g,w,h,ss,centre):
         d=np.array([x-centre[0],y-centre[1],z[0] if z else Z0]);sx,sy=float(d@X_),float(d@Y_)
         if abs(sx)<g*w/2 and abs(sy)<g*h/2: lb.append([k_]+[round(float(q),2) for q in (sx,sy,l,w_,a_)])
     json.dump(dict(scene='port',version=V,gsd=g,size=[w,h],sun_elevation=el,sun_azimuth=az,off_nadir=tilt[0],seconds=round(sec,1),complexity=complexity(),labels=lb),open(f'{out}/{tag}.json','w'));print('done',tag,len(lb),round(sec),complexity(),flush=True)
-if WIDE: shoot(f'port_wide_v{V}',.6,1280,768,1.5,W(112,0))
+if WIDE: shoot(f'port_wide_v{V}' if V<.6 else f'port_wide_s{PS}_v{V}',.6,1280,768,1.5,W(112,0) if V<.6 else W(G6.uniform(60,170),G6.uniform(-170,110)))
 for g in gsds: shoot(f'port_{g}_v{V}',g,512,512,2,cen)
