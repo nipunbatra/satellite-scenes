@@ -87,25 +87,85 @@
    "triangles": 7355980,
    "stored": 3767980,
    "materials": 6
+  },
+  "port_s1_0.6": {
+   "labels": 2374,
+   "objects": 1211,
+   "meshes": 9,
+   "triangles": 3885444,
+   "stored": 279444,
+   "materials": 4
+  },
+  "port_s2_0.6": {
+   "labels": 2185,
+   "objects": 1614,
+   "meshes": 9,
+   "triangles": 5106744,
+   "stored": 291744,
+   "materials": 4
+  },
+  "port_s3_0.6": {
+   "labels": 1906,
+   "objects": 926,
+   "meshes": 9,
+   "triangles": 3020296,
+   "stored": 269296,
+   "materials": 4
+  },
+  "farm_s1_0.6": {
+   "labels": 625,
+   "objects": 1862,
+   "meshes": 14,
+   "triangles": 26830702,
+   "stored": 6135502,
+   "materials": 13
+  },
+  "farm_s2_0.6": {
+   "labels": 1291,
+   "objects": 2266,
+   "meshes": 14,
+   "triangles": 31352570,
+   "stored": 6135770,
+   "materials": 13
+  },
+  "farm_s3_0.6": {
+   "labels": 1054,
+   "objects": 2060,
+   "meshes": 14,
+   "triangles": 29045852,
+   "stored": 6136252,
+   "materials": 13
+  },
+  "farm_s3_0.5": {
+   "labels": 1008,
+   "objects": 1883,
+   "meshes": 14,
+   "triangles": 27015780,
+   "stored": 6135780,
+   "materials": 13
   }
  },
  "rules": {
   "port": {
    "0.1": {
     "draws": 115,
-    "statements": 514
+    "statements": 518
    },
    "0.3": {
     "draws": 108,
-    "statements": 490
+    "statements": 494
    },
    "0.4": {
     "draws": 108,
-    "statements": 506
+    "statements": 510
    },
    "0.5": {
     "draws": 108,
-    "statements": 510
+    "statements": 514
+   },
+   "0.6": {
+    "draws": 132,
+    "statements": 550
    }
   },
   "farm": {
@@ -114,16 +174,20 @@
     "statements": 237
    },
    "0.3": {
-    "draws": 107,
-    "statements": 310
+    "draws": 105,
+    "statements": 302
    },
    "0.4": {
     "draws": 112,
-    "statements": 317
+    "statements": 318
    },
    "0.5": {
     "draws": 118,
-    "statements": 328
+    "statements": 331
+   },
+   "0.6": {
+    "draws": 134,
+    "statements": 348
    }
   }
  }

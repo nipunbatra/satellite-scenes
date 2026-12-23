@@ -4,6 +4,27 @@ Newest version first. Scores are in `data/history.json`. Distances are kernel di
 
 The scenes in Ohio, Michigan and Newark were kept out of the sensor fit, but they were looked at while the rules were written.
 
+## 0.6 (2026-12-23)
+
+### Added
+- Port: each seed is a different terminal. Yard type (stacked blocks, straddle rows or both), orientation, sun, viewing angle, paint mix and framing all vary.
+- Farmland: crown sizes and tree kinds vary in patches; trampled yards, bales, ponds.
+- Three seeds for each scene.
+- Test on unseen places. Savannah and Iowa were fetched after the generator was committed (9d2f55b).
+
+### Changed
+- Port: water glint fades out softly.
+
+### Scores at the unseen places (0.5 to 0.6)
+- Farmland (Iowa): 141 to 129. Real places are 149 from it on average.
+- Port (Savannah): 162 to 155. Real ports are 143 from it on average.
+- Both steps are within the spread between seeds.
+
+### Known faults
+- Farmland: a silo stands inside a wood in seed 3. Trees and silos overlap some roofs. Farmyards are still emptier than real ones.
+- Port: every port has the same kinds of ship and shed.
+- The resolution sweep still shows version 0.5, and the four months still show version 0.1.
+
 ## 0.5 (2026-12-23)
 
 ### Changed

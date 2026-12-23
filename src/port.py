@@ -112,9 +112,9 @@ def yard():
         while u<372:
             q=r.random();kind=('pair' if q<.42 else 'single' if q<.72 else 'wheeled' if q<.88 else 'open') if V<.5 else ('pair' if q<.50 else 'single' if q<.82 else 'wheeled' if q<.95 else 'open')
             if V>=.6 and (STYLE=='straddle' or (STYLE=='mixed' and (va//118)%2)): kind='straddle' if q<.86 else 'wheeled' if q<.95 else 'open'
-            nlen=int(r.integers(3,7)) if kind=='straddle' else 1
+            nlen=int(r.integers(3,7)) if V>=.6 and kind=='straddle' else 1
             deep=2 if kind=='pair' else 1;depth=12.3*deep if kind!='straddle' else 12.5*nlen
-            if kind=='straddle':
+            if V>=.6 and kind=='straddle':
                 while u+depth>374 and nlen>1: nlen-=1;depth=12.5*nlen
                 fill=r.uniform(.45,.92)
                 for v in np.arange(va+1,vb,r.uniform(3.7,4.3)):

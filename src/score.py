@@ -35,14 +35,17 @@ def stats(im):
     e=np.geomspace(4,s*.4,13);c=np.sqrt(e[1:]*e[:-1]);p=[np.log(a[(np.arange(len(a))>=lo)&(np.arange(len(a))<hi+1)].mean()) for lo,hi in zip(e[:-1],e[1:])]
     return dict(slope=float(-np.polyfit(np.log(c),p,1)[0]),contrast=float(y.std()),colour=float(np.hypot(rg.std(),yb.std())+.3*np.hypot(rg.mean(),yb.mean())),dark=float(np.percentile(y,2)),bright=float(np.percentile(y,98)))
 N=ROOT/'real';rd=lambda p:cv2.imread(str(p))
-REAL={'port':dict(tune=['port_oak_0.6'],test=['port_nwk_0.6']),'farm':dict(tune=['farm_in_0.6','farm_wi_0.6'],test=['farm_oh_0.6','farm_mi_0.6'])}
+REAL={'port':dict(tune=['port_oak_0.6'],test=['port_nwk_0.6'],unseen=['port_sav_0.6']),'farm':dict(tune=['farm_in_0.6','farm_wi_0.6'],test=['farm_oh_0.6','farm_mi_0.6'],unseen=['farm_ia_0.6'])}
 def floor(kind,mode):
     a=[rd(N/f'{n}.png') for n in REAL[kind]['tune']];b=[rd(N/f'{n}.png') for n in REAL[kind]['test']];return float(np.mean([kid([x],b,mode) for x in a]))
 def pairs(kind,mode):
-    L=REAL[kind]['tune']+REAL[kind]['test'];return {f'{a}|{b}':round(kid([rd(N/f'{a}.png')],[rd(N/f'{b}.png')],mode),1) for i,a in enumerate(L) for b in L[i+1:]}
+    L=REAL[kind]['tune']+REAL[kind]['test']+REAL[kind]['unseen'];return {f'{a}|{b}':round(kid([rd(N/f'{a}.png')],[rd(N/f'{b}.png')],mode),1) for i,a in enumerate(L) for b in L[i+1:]}
+def floor_unseen(kind,mode):
+    """Average distance from the unseen place to every other real place of that kind."""
+    return float(np.mean([kid([rd(N/f'{a}.png')],[rd(N/f'{b}.png') for b in REAL[kind]['unseen']],mode) for a in REAL[kind]['tune']+REAL[kind]['test']]))
 def score(kind,ims):
     o={}
     for mode in('colour','structure'):
-        for part in('tune','test'):
+        for part in('tune','test','unseen'):
             e=[kid([i],[rd(N/f'{n}.png') for n in REAL[kind][part]],mode) for i in ims];o[f'{mode}_{part}']=round(float(np.mean(e)),1);o[f'{mode}_{part}_each']=[round(x,1) for x in e]
     S=[stats(i) for i in ims];o.update({k:round(float(np.mean([s[k] for s in S])),2) for k in S[0]});return o

@@ -19,6 +19,10 @@
    "colour_test_each": [
     220.7
    ],
+   "colour_unseen": 316.8,
+   "colour_unseen_each": [
+    316.8
+   ],
    "structure_tune": 286.9,
    "structure_tune_each": [
     286.9
@@ -26,6 +30,10 @@
    "structure_test": 216.7,
    "structure_test_each": [
     216.7
+   ],
+   "structure_unseen": 307.9,
+   "structure_unseen_each": [
+    307.9
    ],
    "slope": 1.31,
    "contrast": 39.13,
@@ -42,6 +50,10 @@
    "colour_test_each": [
     273.6
    ],
+   "colour_unseen": 302.6,
+   "colour_unseen_each": [
+    302.6
+   ],
    "structure_tune": 202.0,
    "structure_tune_each": [
     202.0
@@ -49,6 +61,10 @@
    "structure_test": 228.0,
    "structure_test_each": [
     228.0
+   ],
+   "structure_unseen": 276.7,
+   "structure_unseen_each": [
+    276.7
    ],
    "slope": 1.52,
    "contrast": 45.18,
@@ -69,6 +85,10 @@
      "colour_test_each": [
       120.0
      ],
+     "colour_unseen": 189.0,
+     "colour_unseen_each": [
+      189.0
+     ],
      "structure_tune": 149.7,
      "structure_tune_each": [
       149.7
@@ -76,6 +96,10 @@
      "structure_test": 108.2,
      "structure_test_each": [
       108.2
+     ],
+     "structure_unseen": 169.6,
+     "structure_unseen_each": [
+      169.6
      ],
      "slope": 1.04,
      "contrast": 42.44,
@@ -97,6 +121,10 @@
      "colour_test_each": [
       255.8
      ],
+     "colour_unseen": 239.7,
+     "colour_unseen_each": [
+      239.7
+     ],
      "structure_tune": 226.7,
      "structure_tune_each": [
       226.7
@@ -104,6 +132,10 @@
      "structure_test": 239.1,
      "structure_test_each": [
       239.1
+     ],
+     "structure_unseen": 256.5,
+     "structure_unseen_each": [
+      256.5
      ],
      "slope": 1.38,
      "contrast": 52.31,
@@ -127,6 +159,10 @@
      "colour_test_each": [
       123.5
      ],
+     "colour_unseen": 187.7,
+     "colour_unseen_each": [
+      187.7
+     ],
      "structure_tune": 148.7,
      "structure_tune_each": [
       148.7
@@ -134,6 +170,10 @@
      "structure_test": 110.3,
      "structure_test_each": [
       110.3
+     ],
+     "structure_unseen": 171.3,
+     "structure_unseen_each": [
+      171.3
      ],
      "slope": 1.18,
      "contrast": 36.76,
@@ -166,6 +206,10 @@
      "colour_test_each": [
       261.7
      ],
+     "colour_unseen": 245.3,
+     "colour_unseen_each": [
+      245.3
+     ],
      "structure_tune": 240.5,
      "structure_tune_each": [
       240.5
@@ -173,6 +217,10 @@
      "structure_test": 249.9,
      "structure_test_each": [
       249.9
+     ],
+     "structure_unseen": 272.2,
+     "structure_unseen_each": [
+      272.2
      ],
      "slope": 1.32,
      "contrast": 27.28,
@@ -207,6 +255,10 @@
      "colour_test_each": [
       178.8
      ],
+     "colour_unseen": 205.6,
+     "colour_unseen_each": [
+      205.6
+     ],
      "structure_tune": 177.9,
      "structure_tune_each": [
       177.9
@@ -214,6 +266,10 @@
      "structure_test": 139.1,
      "structure_test_each": [
       139.1
+     ],
+     "structure_unseen": 204.8,
+     "structure_unseen_each": [
+      204.8
      ],
      "slope": 1.24,
      "contrast": 38.95,
@@ -248,6 +304,11 @@
       174.6,
       166.5
      ],
+     "colour_unseen": 151.9,
+     "colour_unseen_each": [
+      149.8,
+      153.9
+     ],
      "structure_tune": 138.4,
      "structure_tune_each": [
       138.5,
@@ -257,6 +318,11 @@
      "structure_test_each": [
       165.1,
       154.1
+     ],
+     "structure_unseen": 168.2,
+     "structure_unseen_each": [
+      163.4,
+      173.1
      ],
      "slope": 1.42,
      "contrast": 26.05,
@@ -303,6 +369,10 @@
      "colour_test_each": [
       155.7
      ],
+     "colour_unseen": 168.5,
+     "colour_unseen_each": [
+      168.5
+     ],
      "structure_tune": 124.1,
      "structure_tune_each": [
       124.1
@@ -310,6 +380,10 @@
      "structure_test": 114.6,
      "structure_test_each": [
       114.6
+     ],
+     "structure_unseen": 155.9,
+     "structure_unseen_each": [
+      155.9
      ],
      "slope": 1.1,
      "contrast": 39.72,
@@ -344,6 +418,11 @@
       177.3,
       149.2
      ],
+     "colour_unseen": 141.4,
+     "colour_unseen_each": [
+      154.5,
+      128.2
+     ],
      "structure_tune": 146.9,
      "structure_tune_each": [
       160.6,
@@ -353,6 +432,11 @@
      "structure_test_each": [
       173.8,
       143.1
+     ],
+     "structure_unseen": 163.5,
+     "structure_unseen_each": [
+      179.4,
+      147.6
      ],
      "slope": 1.4,
      "contrast": 25.5,
@@ -399,6 +483,10 @@
      "colour_test_each": [
       139.8
      ],
+     "colour_unseen": 161.5,
+     "colour_unseen_each": [
+      161.5
+     ],
      "structure_tune": 149.5,
      "structure_tune_each": [
       149.5
@@ -406,6 +494,10 @@
      "structure_test": 146.2,
      "structure_test_each": [
       146.2
+     ],
+     "structure_unseen": 182.7,
+     "structure_unseen_each": [
+      182.7
      ],
      "slope": 1.19,
      "contrast": 40.27,
@@ -430,31 +522,47 @@
    },
    "farm": {
     "scores": {
-     "colour_tune": 130.1,
+     "colour_tune": 132.3,
      "colour_tune_each": [
       144.7,
-      115.6
+      115.6,
+      136.7
      ],
-     "colour_test": 161.3,
+     "colour_test": 165.6,
      "colour_test_each": [
       179.8,
-      142.8
+      142.8,
+      174.3
      ],
-     "structure_tune": 123.5,
+     "colour_unseen": 141.1,
+     "colour_unseen_each": [
+      143.9,
+      120.4,
+      159.0
+     ],
+     "structure_tune": 123.3,
      "structure_tune_each": [
       126.3,
-      120.7
+      120.7,
+      122.9
      ],
-     "structure_test": 141.9,
+     "structure_test": 145.5,
      "structure_test_each": [
       147.0,
-      136.8
+      136.8,
+      152.6
      ],
-     "slope": 1.39,
-     "contrast": 26.51,
-     "colour": 20.25,
-     "dark": 67.5,
-     "bright": 169.5
+     "structure_unseen": 152.4,
+     "structure_unseen_each": [
+      141.8,
+      146.8,
+      168.6
+     ],
+     "slope": 1.34,
+     "contrast": 26.62,
+     "colour": 20.63,
+     "dark": 68.0,
+     "bright": 175.33
     },
     "sensor": [
      [
@@ -480,6 +588,186 @@
       1.0063,
       0.25,
       0.0015
+     ],
+     [
+      2.324,
+      2.1415,
+      2.0923,
+      0.0213,
+      0.0239,
+      0.0259,
+      2.4977,
+      0.875,
+      0.25,
+      0.0015
+     ]
+    ]
+   }
+  },
+  "0.6": {
+   "port": {
+    "scores": {
+     "colour_tune": 137.7,
+     "colour_tune_each": [
+      131.1,
+      128.8,
+      153.2
+     ],
+     "colour_test": 141.6,
+     "colour_test_each": [
+      130.6,
+      154.3,
+      139.8
+     ],
+     "colour_unseen": 155.3,
+     "colour_unseen_each": [
+      157.3,
+      147.3,
+      161.4
+     ],
+     "structure_tune": 118.7,
+     "structure_tune_each": [
+      124.2,
+      109.7,
+      122.3
+     ],
+     "structure_test": 101.9,
+     "structure_test_each": [
+      111.3,
+      125.9,
+      68.5
+     ],
+     "structure_unseen": 149.6,
+     "structure_unseen_each": [
+      149.8,
+      150.2,
+      148.8
+     ],
+     "slope": 1.2,
+     "contrast": 39.55,
+     "colour": 28.03,
+     "dark": 71.33,
+     "bright": 209.0
+    },
+    "sensor": [
+     [
+      2.4015,
+      2.5386,
+      2.5542,
+      0.0208,
+      0.0234,
+      0.0617,
+      2.0113,
+      0.9832,
+      0.6,
+      0.0015
+     ],
+     [
+      2.1947,
+      2.2283,
+      2.2705,
+      0.0106,
+      0.0269,
+      0.0596,
+      2.0776,
+      0.948,
+      0.55,
+      0.0015
+     ],
+     [
+      2.2173,
+      2.194,
+      2.3103,
+      0.019,
+      0.032,
+      0.0746,
+      2.1972,
+      0.9507,
+      0.8,
+      0.0015
+     ]
+    ]
+   },
+   "farm": {
+    "scores": {
+     "colour_tune": 128.9,
+     "colour_tune_each": [
+      135.7,
+      120.8,
+      130.3
+     ],
+     "colour_test": 159.5,
+     "colour_test_each": [
+      166.6,
+      146.0,
+      165.8
+     ],
+     "colour_unseen": 129.2,
+     "colour_unseen_each": [
+      127.5,
+      116.0,
+      144.3
+     ],
+     "structure_tune": 128.0,
+     "structure_tune_each": [
+      129.2,
+      132.5,
+      122.4
+     ],
+     "structure_test": 146.6,
+     "structure_test_each": [
+      145.3,
+      141.3,
+      153.0
+     ],
+     "structure_unseen": 151.4,
+     "structure_unseen_each": [
+      142.3,
+      152.4,
+      159.5
+     ],
+     "slope": 1.34,
+     "contrast": 25.29,
+     "colour": 19.69,
+     "dark": 72.67,
+     "bright": 174.33
+    },
+    "sensor": [
+     [
+      2.2915,
+      2.4112,
+      2.3383,
+      0.0195,
+      0.0217,
+      0.0237,
+      2.3248,
+      0.8215,
+      0.3,
+      0.0015
+     ],
+     [
+      1.3742,
+      1.5603,
+      1.3798,
+      0.0263,
+      0.0352,
+      0.042,
+      2.3959,
+      1.1028,
+      0.25,
+      0.0015
+     ],
+     [
+      2.2862,
+      2.1347,
+      1.8793,
+      0.0351,
+      0.0475,
+      0.0495,
+      2.4165,
+      0.8059,
+      0.25,
+      0.0015
      ]
     ]
    }
@@ -488,10 +776,14 @@
  "pairs": {
   "port": {
    "colour": {
-    "port_oak_0.6|port_nwk_0.6": 143.2
+    "port_oak_0.6|port_nwk_0.6": 143.2,
+    "port_oak_0.6|port_sav_0.6": 125.3,
+    "port_nwk_0.6|port_sav_0.6": 160.2
    },
    "structure": {
-    "port_oak_0.6|port_nwk_0.6": 98.5
+    "port_oak_0.6|port_nwk_0.6": 98.5,
+    "port_oak_0.6|port_sav_0.6": 119.8,
+    "port_nwk_0.6|port_sav_0.6": 126.9
    }
   },
   "farm": {
@@ -499,18 +791,36 @@
     "farm_in_0.6|farm_wi_0.6": 212.2,
     "farm_in_0.6|farm_oh_0.6": 97.4,
     "farm_in_0.6|farm_mi_0.6": 258.0,
+    "farm_in_0.6|farm_ia_0.6": 201.0,
     "farm_wi_0.6|farm_oh_0.6": 216.9,
     "farm_wi_0.6|farm_mi_0.6": 95.2,
-    "farm_oh_0.6|farm_mi_0.6": 285.9
+    "farm_wi_0.6|farm_ia_0.6": 96.6,
+    "farm_oh_0.6|farm_mi_0.6": 285.9,
+    "farm_oh_0.6|farm_ia_0.6": 180.8,
+    "farm_mi_0.6|farm_ia_0.6": 116.5
    },
    "structure": {
     "farm_in_0.6|farm_wi_0.6": 201.3,
     "farm_in_0.6|farm_oh_0.6": 75.7,
     "farm_in_0.6|farm_mi_0.6": 226.4,
+    "farm_in_0.6|farm_ia_0.6": 178.6,
     "farm_wi_0.6|farm_oh_0.6": 194.6,
     "farm_wi_0.6|farm_mi_0.6": 95.2,
-    "farm_oh_0.6|farm_mi_0.6": 259.4
+    "farm_wi_0.6|farm_ia_0.6": 89.1,
+    "farm_oh_0.6|farm_mi_0.6": 259.4,
+    "farm_oh_0.6|farm_ia_0.6": 178.0,
+    "farm_mi_0.6|farm_ia_0.6": 97.4
    }
+  }
+ },
+ "floor_unseen": {
+  "port": {
+   "colour": 142.8,
+   "structure": 123.4
+  },
+  "farm": {
+   "colour": 148.7,
+   "structure": 135.8
   }
  }
 }

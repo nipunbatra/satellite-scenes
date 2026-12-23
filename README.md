@@ -11,8 +11,8 @@ Site: https://nipunbatra.github.io/satellite-scenes/
 ```bash
 pip install bpy==5.3.1 numpy scipy opencv-python-headless torch torchvision   # bpy 5.3.1 needs Python 3.13
 mkdir -p renders
-OUT=renders python src/fields.py 0.5 7 12        # farmland: version, seed, samples
-OUT=renders python src/port.py 0.5 - 16 wide     # port: version, resolutions or -, samples, wide view
+OUT=renders python src/fields.py 0.6 7 12        # farmland: version, seed, samples
+OUT=renders PSEED=2 python src/port.py 0.6 - 16 wide   # port: seed, version, resolutions or -, samples, wide view
 ```
 
 Each run writes reflectance (`.npy`) and labels (`.json`). `src/sensor.py` turns reflectance into an image.
