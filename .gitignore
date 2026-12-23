@@ -1,0 +1,6 @@
+renders/
+__pycache__/
+*.pth
+*.npz
+src/pf_inception.py
+flowsat-satellite-image/
